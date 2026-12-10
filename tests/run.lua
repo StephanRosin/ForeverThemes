@@ -122,7 +122,8 @@ local function texture(name) return exists(LIBDIR .. "/Media/Themes/" .. name ..
 for _, id in ipairs(Lib.IDS) do
     local t = Lib.THEMES[id]
     check(id .. ": has an identity", type(t), "table")
-    for _, key in ipairs({ "back", "ornament", "wedge", "frame", "banner", "bannerEnd" }) do
+    for _, key in ipairs({ "back", "ornament", "wedge", "frame", "banner", "bannerEnd", "ornamentLarge", "headingEnd",
+        "bannerOrnament", "watermark" }) do
         if t[key] then check(id .. ": " .. key .. " file", texture(t[key]), true) end
     end
     for _, c in ipairs(Lib.COLORS[id] or {}) do
@@ -159,6 +160,10 @@ check("icon: unknown name", Lib.Icon("CLASSIC2", "Nothing"), nil)
 check("icon: other themes none", Lib.Icon("GOBLIN", "Gear"), nil)
 check("icon: unknown theme none", Lib.Icon("NOPE", "Gear"), nil)
 check("CLASSIC2: bar texture", texture("Classic2Bar"), true)
+check("CLASSIC2: accent the game's gold", table.concat(Lib.COLORS.CLASSIC2[1].accent, "/"), "1/0.82/0")
+for _, key in ipairs({ "ornamentLargeArm", "headingEndAspect", "bannerOrnamentAspect", "watermarkAlpha" }) do
+    check("CLASSIC2: " .. key, type(Lib.THEMES.CLASSIC2[key]), "number")
+end
 
 section("Colours")
 for _, id in ipairs(Lib.IDS) do

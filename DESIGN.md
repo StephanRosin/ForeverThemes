@@ -355,6 +355,13 @@ Session, SortLevel, SortRecent, Undock, Infinity, Gear, Lock, Unlock, Reset), dr
 nil for every other theme and name. Textures: `python3 tools/make_classic2.py [raw folder]` from
 `~/Bilder/ForeverGold` (not in the repository).
 
+MINOR 15 adds the options windows' ornaments, each optional for an addon and drawn untinted:
+`ornamentLarge` (the window frame's own corner from 01, for big windows; size it so its arm,
+`ornamentLargeArm` of its side, matches the frame band), `headingEnd` (the scroll of 10 at the right
+end of a heading's line, `headingEndAspect`), `bannerOrnament` (02's ornamented right end on a title
+band without buttons there, `bannerOrnamentAspect`), `watermark` (B5, faint filigree in empty space
+of big windows, `watermarkAlpha`). The colour GOLD's accent is the game's gold `{ 1, 0.82, 0 }`.
+
 ## 3. Migration recipe (one addon)
 
 For an addon that already embeds the library, §3.1 is all; the steps below are for one that

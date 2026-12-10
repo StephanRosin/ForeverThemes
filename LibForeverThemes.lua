@@ -20,7 +20,7 @@ Not to be confused with _G.ForeverThemes: that is the registry of the
 addons for the cross-addon theme menu (Lib.Register fills it).
 ---------------------------------------------------------------------------]]
 local FOLDER = ...
-local MINOR = 14
+local MINOR = 15
 
 local shared = _G.LibForeverThemes
 -- `or 0`: a copy before MINOR 3 could throw half way and leave no MINOR.
@@ -197,14 +197,25 @@ lib.THEMES.GOBLIN = { back = "GoblinSoot", tint = { 1, 1, 1, 1 }, tile = lib.TIL
 -- Slate backdrop, a band of hammered gold, gold corner brackets, the
 -- title on a slate band with a gold rim; Friz Quadrata throughout. icons:
 -- embossed gold versions of the addons' small icons (lib.Icon), drawn
--- untinted.
+-- untinted. The options windows' ornaments (MINOR 15), each optional for an
+-- addon, drawn untinted: ornamentLarge, the window frame's own corner for
+-- big windows (its arms ornamentLargeArm of its side thick: sized so they
+-- match the frame band); headingEnd, a scroll at the right end of a
+-- heading's line (width headingEndAspect x its height); bannerOrnament, the
+-- title band's ornamented right end, only where no buttons sit there
+-- (bannerOrnamentAspect); watermark, a faint filigree for empty space in big
+-- windows, at watermarkAlpha.
 lib.THEMES.CLASSIC2 = { back = "Classic2Back", tint = { 1, 1, 1, 1 }, tile = lib.TILE_HD,
     frame = "Classic2Frame", frameSize = 6, banner = "Classic2Banner",
     ornament = "Classic2Corner", corners = { 1, 2, 3, 4 }, rim = { 0.55, 0.40, 0.16, 1 },
     font = "Friz Quadrata", bodyFont = "Friz Quadrata",
     icons = { ChevronUp = true, ChevronDown = true, ChevronRight = true, Resize = true, Mode = true,
         Session = true, SortLevel = true, SortRecent = true, Undock = true, Infinity = true, Gear = true,
-        Lock = true, Unlock = true, Reset = true } }
+        Lock = true, Unlock = true, Reset = true },
+    ornamentLarge = "Classic2CornerLarge", ornamentLargeArm = 44 / 160,
+    headingEnd = "Classic2HeadingEnd", headingEndAspect = 128 / 31,
+    bannerOrnament = "Classic2BannerOrnament", bannerOrnamentAspect = 256 / 101,
+    watermark = "Classic2Watermark", watermarkAlpha = 0.35 }
 
 -- A theme's own icon for name (an addon's Icon<name>), or nil: draw the
 -- addon's own, tinted as before. Drawn untinted (white vertex colour).
@@ -518,7 +529,8 @@ lib.COLORS = {
     },
     -- One colour each so far: the backdrop file (drawn as it is).
     GOBLIN = { { id = "SOOT", texture = "GoblinSoot", accent = { 0.95, 0.76, 0.19 } } },
-    CLASSIC2 = { { id = "GOLD", texture = "Classic2Back", accent = { 1, 0.82, 0.4 } } },
+    -- The game's gold (titles and headings take the accent).
+    CLASSIC2 = { { id = "GOLD", texture = "Classic2Back", accent = { 1, 0.82, 0 } } },
 }
 
 -- The mean grey of each <back>Grey.tga: a colour's back is drawn as vertex
