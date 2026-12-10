@@ -20,7 +20,7 @@ Not to be confused with _G.ForeverThemes: that is the registry of the
 addons for the cross-addon theme menu (Lib.Register fills it).
 ---------------------------------------------------------------------------]]
 local FOLDER = ...
-local MINOR = 13
+local MINOR = 14
 
 local shared = _G.LibForeverThemes
 -- `or 0`: a copy before MINOR 3 could throw half way and leave no MINOR.
@@ -59,7 +59,7 @@ lib.CLASSIC = "CLASSIC"
 -- In the options' order; new themes go at the end.
 lib.IDS = { "CLASSIC", "WOOD", "TECH", "PARCHMENT", "RUNESTONE", "GLASS", "COMIC", "FROST", "PIXEL", "SWISS",
     "CONSOLE", "PITWALL", "WOOD_HD", "TECH_HD", "PARCHMENT_HD", "RUNESTONE_HD", "GLASS_HD", "COMIC_HD", "FROST_HD",
-    "GOBLIN" }
+    "GOBLIN", "CLASSIC2" }
 
 -- The theme fonts have Latin letters only: on a client whose names are
 -- written otherwise a text keeps its font.
@@ -192,6 +192,27 @@ lib.THEMES.GOBLIN = { back = "GoblinSoot", tint = { 1, 1, 1, 1 }, tile = lib.TIL
     frame = "GoblinCopper", frameSize = 7, banner = "GoblinHazard", bannerTile = true,
     ornament = "Rivet", corners = { 1, 2, 3, 4 }, rim = { 0.23, 0.11, 0.05, 1 }, font = "Bungee",
     bodyFont = "Rubik Medium" }
+
+-- Classic 2.0 (MINOR 14): the gold options windows' look on the frames.
+-- Slate backdrop, a band of hammered gold, gold corner brackets, the
+-- title on a slate band with a gold rim; Friz Quadrata throughout. icons:
+-- embossed gold versions of the addons' small icons (lib.Icon), drawn
+-- untinted.
+lib.THEMES.CLASSIC2 = { back = "Classic2Back", tint = { 1, 1, 1, 1 }, tile = lib.TILE_HD,
+    frame = "Classic2Frame", frameSize = 6, banner = "Classic2Banner",
+    ornament = "Classic2Corner", corners = { 1, 2, 3, 4 }, rim = { 0.55, 0.40, 0.16, 1 },
+    font = "Friz Quadrata", bodyFont = "Friz Quadrata",
+    icons = { ChevronUp = true, ChevronDown = true, ChevronRight = true, Resize = true, Mode = true,
+        Session = true, SortLevel = true, SortRecent = true, Undock = true, Infinity = true, Gear = true,
+        Lock = true, Unlock = true, Reset = true } }
+
+-- A theme's own icon for name (an addon's Icon<name>), or nil: draw the
+-- addon's own, tinted as before. Drawn untinted (white vertex colour).
+function lib.Icon(id, name)
+    local t = lib.THEMES[id]
+    if t and t.icons and t.icons[name] then return lib.Texture("Classic2Icon" .. name) end
+    return nil
+end
 
 -- The theme an id stands on: an HD theme's base, else the id itself (for
 -- an addon's own rules about one theme, e.g. Comic's ink).
@@ -497,6 +518,7 @@ lib.COLORS = {
     },
     -- One colour each so far: the backdrop file (drawn as it is).
     GOBLIN = { { id = "SOOT", texture = "GoblinSoot", accent = { 0.95, 0.76, 0.19 } } },
+    CLASSIC2 = { { id = "GOLD", texture = "Classic2Back", accent = { 1, 0.82, 0.4 } } },
 }
 
 -- The mean grey of each <back>Grey.tga: a colour's back is drawn as vertex

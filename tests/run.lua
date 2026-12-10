@@ -140,7 +140,7 @@ for _, id in ipairs(Lib.IDS) do
 end
 
 section("Framed themes (MINOR 10)")
-for _, id in ipairs({ "GOBLIN" }) do
+for _, id in ipairs({ "GOBLIN", "CLASSIC2" }) do
     local t = Lib.THEMES[id]
     check(id .. ": a base theme in the menus", Lib.MenuIds({ id })[1], id)
     check(id .. ": frame wide enough to see", t.frameSize >= 4, true)
@@ -148,6 +148,17 @@ for _, id in ipairs({ "GOBLIN" }) do
 end
 check("Azeroth gone (Stephan)", Lib.THEMES.AZEROTH, nil)
 check("GOBLIN: stripes repeat", Lib.THEMES.GOBLIN.bannerTile, true)
+
+section("Classic 2.0 (MINOR 14)")
+check("CLASSIC2 last in the menus", Lib.IDS[#Lib.IDS], "CLASSIC2")
+for name in pairs(Lib.THEMES.CLASSIC2.icons) do
+    check("CLASSIC2 icon " .. name .. ": file", texture("Classic2Icon" .. name), true)
+end
+check("icon: Classic 2.0's own", Lib.Icon("CLASSIC2", "Gear"), Lib.Texture("Classic2IconGear"))
+check("icon: unknown name", Lib.Icon("CLASSIC2", "Nothing"), nil)
+check("icon: other themes none", Lib.Icon("GOBLIN", "Gear"), nil)
+check("icon: unknown theme none", Lib.Icon("NOPE", "Gear"), nil)
+check("CLASSIC2: bar texture", texture("Classic2Bar"), true)
 
 section("Colours")
 for _, id in ipairs(Lib.IDS) do

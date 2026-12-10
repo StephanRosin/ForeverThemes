@@ -343,6 +343,18 @@ once per profile by `Lib.MergeHD(sets, current, live, customised)` (`sets.hdMerg
 wins when it was customised (differs from seeding it afresh from the stored CLASSIC set) or the base
 has none, else the base's stays (Stephan, 19.11.2026).
 
+### 2.15 Classic 2.0 (MINOR 14)
+
+`CLASSIC2` ("Classic 2.0") puts the gold options windows' look on the frames: slate backdrop
+(`Classic2Back`, from B2), a 6 px band of hammered gold (`Classic2Frame`), gold corner brackets
+(`Classic2Corner`), the title on a slate band with a gold rim (`Classic2Banner`, stretched, no ends),
+Friz Quadrata throughout, one colour `GOLD`, bar texture `Classic2Bar`. Only fields Goblin already
+uses, so an addon needs its spec, names and tests. New: `icons` and `lib.Icon(id, name)` — the
+theme's own embossed gold icon for an addon's `Icon<name>` (ChevronUp/Down/Right, Resize, Mode,
+Session, SortLevel, SortRecent, Undock, Infinity, Gear, Lock, Unlock, Reset), drawn untinted;
+nil for every other theme and name. Textures: `python3 tools/make_classic2.py [raw folder]` from
+`~/Bilder/ForeverGold` (not in the repository).
+
 ## 3. Migration recipe (one addon)
 
 For an addon that already embeds the library, §3.1 is all; the steps below are for one that
